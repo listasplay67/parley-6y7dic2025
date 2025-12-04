@@ -1,0 +1,789 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Clases de utilidad para ocultar/mostrar elementos */
+.hidden {
+    display: none !important;
+}
+
+/* --- ESTILOS: TÃ­tulo Parley Inteligente --- */
+.header-container {
+    width: 100%;
+    background-color: #0000CD; /* Azul intenso */
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 0; /* Eliminar padding para ajustar al alto del texto */
+    margin-bottom: 0; /* Eliminar margen para no dejar espacio con el siguiente bloque */
+}
+
+.main-title-button {
+    background-color: #0000CD; /* Fondo azul intenso */
+    color: #FFFF00; /* Amarillo intenso */
+    padding: 5px 10px; /* Reducir padding para ajustar el alto */
+    border: none;
+    font-size: 2.2em; /* TamaÃ±o grande para el tÃ­tulo */
+    font-family: 'Cookie', cursive;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: inline-block; /* Ajustar el ancho al contenido */
+    margin: 0; /* Eliminar mÃ¡rgenes */
+    line-height: 1.2; /* Ajustar altura de lÃ­nea para que ocupe menos verticalmente */
+    height: auto; /* Permitir que el alto se ajuste al contenido */
+}
+
+.main-title-button:hover {
+    background-color: #0000AA; /* Un azul ligeramente mÃ¡s oscuro al pasar el mouse */
+}
+
+/* --- ESTILOS: EstadÃ­sticas Generales --- */
+.stats-container {
+    background-color: #FFFF00; /* Fondo amarillo intenso (CORREGIDO a amarillo) */
+    border-radius: 0; /* Sin bordes redondeados para un look mÃ¡s compacto */
+    padding: 5px 10px; /* Reducir padding */
+    margin-bottom: 0; /* Eliminar margen inferior para no dejar espacio con el siguiente bloque */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 600px;
+    font-size: 0.9em;
+    color: #0000CD; /* Letras azul intenso (CORREGIDO a azul) */
+    line-height: 1; /* Reducir interlineado al mÃ­nimo */
+    align-items: center; /* Centrar verticalmente los elementos */
+}
+
+.general-stats-title {
+    width: 100%;
+    text-align: center;
+    color: #0000CD; /* Azul intenso (CORREGIDO a azul) */
+    margin: 0 0 2px 0; /* Reducido de 5px a 2px */
+    font-size: 1.08em; /* Reducido en un 10% (de 1.2em a 1.08em) */
+    padding: 0;
+    white-space: nowrap; /* Evita que el texto se envuelva a la siguiente lÃ­nea */
+    overflow: hidden; /* Oculta cualquier texto que se desborde */
+    text-overflow: ellipsis; /* Muestra puntos suspensivos (...) si el texto se desborda */
+}
+
+.stats-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    width: 100%;
+    margin: 0; /* Eliminar margen */
+    padding: 0;
+}
+
+.stat-item {
+    margin: 0 5px; /* Reducir margen entre Ã­tems */
+    text-align: center;
+    line-height: 1; /* Eliminar interlineado para compactar */
+    padding: 0;
+}
+
+.stat-item h3 {
+    margin: 0; /* Eliminar margen */
+    color: #0000CD; /* Azul intenso (CORREGIDO a azul) */
+    font-size: 1em;
+    font-weight: normal;
+    padding: 0;
+}
+
+.numerical-value {
+    display: block;
+    font-size: 1.1em;
+    color: #0000CD; /* Azul intenso (CORREGIDO a azul) */
+    font-weight: bold;
+    margin-top: 0px; /* Reducido de 2px a 0px */
+    padding: 0;
+}
+
+/* --- Nuevo botÃ³n "Listas Ganadoras" --- */
+.winning-lists-button {
+    background-color: #0000CD; /* Fondo azul intenso */
+    color: #FFFF00; /* Letras amarillas intensas */
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px; /* PequeÃ±os bordes redondeados */
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    margin-top: 5px; /* Reducido de 10px a 5px */
+    margin-bottom: 5px; /* AÃ±adido para separaciÃ³n inferior */
+    transition: background-color 0.3s ease;
+}
+
+.winning-lists-button:hover {
+    background-color: #0000AA;
+}
+
+/* --- ESTILOS: Bloques de Partidos (General) --- */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin-top: 0; /* Asegurar que no haya espacio extra */
+}
+
+.blocks-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0; /* Eliminar espacio entre bloques si se muestran varios */
+    width: 100%;
+    margin-top: 0; /* Eliminar margen superior */
+}
+
+.match-block {
+    background-color: #0000CD; /* Fondo azul intenso para TODOS los bloques */
+    padding: 8px; /* Reducido de 10px a 8px */
+    border-radius: 0; /* Quitar bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 0; /* Eliminar margen inferior */
+    width: 100%;
+    max-width: 550px;
+    box-sizing: border-box;
+    display: none;
+    color: white; /* Letras blancas intensas por defecto */
+}
+
+.match-block.active-block {
+    display: block;
+}
+
+.match-block h3 {
+    color: white; /* Color blanco para el tÃ­tulo del bloque */
+    margin: 0; /* Ya estaba bien */
+    text-align: center;
+    font-size: 1.3em;
+}
+
+.block-date-range {
+    display: block; /* Para que ocupe su propia lÃ­nea debajo del tÃ­tulo */
+    font-size: 0.8em;
+    color: #FFD700; /* Dorado para la fecha, para que resalta */
+    margin-top: 1px; /* Reducido de 3px a 1px */
+    margin-bottom: 0; /* Asegurado a 0 */
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.match-block table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2px; /* Reducido de 5px a 2px */
+    color: white; /* Color de texto general de la tabla */
+}
+
+/* Ocultar la columna FECHA (aunque ya no estÃ© en el HTML visible) */
+.match-block th:nth-child(1), /* Esto asume que PARTIDO es la primera th */
+.match-block td:nth-child(1) {
+    /* No hay necesidad de display:none para FECHA si ya la quitamos del visibleColumnsOrder */
+}
+
+.match-block th, .match-block td {
+    border: 1px solid #000030; /* Bordes un poco mÃ¡s oscuros que el fondo azul */
+    padding: 4px 5px; /* Reducido de 6px a 4px verticalmente */
+    text-align: left;
+    white-space: nowrap;
+    height: auto; /* Permitir que la altura se ajuste al contenido */
+    line-height: 1; /* Reducido de 1.2 a 1 para compactar */
+    vertical-align: middle; /* Centrar el contenido verticalmente */
+    box-sizing: border-box; /* Incluir padding y borde en la altura */
+    font-size: 1em; /* Restaurar el tamaÃ±o de letra original (no reducido) */
+}
+
+.match-block th {
+    background-color: #000050; /* Fondo mÃ¡s oscuro para los encabezados de tabla */
+    font-weight: bold;
+    color: white;
+}
+
+/* Fondo de filas pares - tambiÃ©n azul intenso */
+.match-block tbody tr:nth-child(even) {
+    background-color: #0000CD;
+}
+/* Fondo de filas impares - tambiÃ©n azul intenso */
+.match-block tbody tr:nth-child(odd) {
+    background-color: #0000CD;
+}
+
+.match-block tbody tr:hover {
+    background-color: #0000FF; /* Fondo azul mÃ¡s claro al pasar el mouse */
+    cursor: pointer;
+}
+
+.selected-row {
+    background-color: #FFFFFF !important; /* Fondo blanco intenso al seleccionar */
+    color: #0000FF !important; /* Letras azul intenso al seleccionar */
+    font-weight: bold;
+}
+
+/* Asegurarse que al deseleccionar, la fila vuelva al estilo base azul intenso */
+.match-block tbody tr:not(.selected-row) {
+    background-color: #0000CD; /* Asegura el fondo azul intenso al deseleccionar */
+    color: white; /* Asegura las letras blancas intensas al deseleccionar */
+}
+
+.block-navigation {
+    text-align: center;
+    margin-top: 10px; /* Reducir margen superior */
+    margin-bottom: 10px; /* Reducir margen inferior */
+    width: 100%;
+}
+
+.block-navigation button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 0 10px;
+    transition: background-color 0.3s ease;
+}
+
+.block-navigation button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.block-navigation button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.block-counter {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #555;
+    margin: 0 10px;
+}
+
+.ticket-button {
+    background-color: #28a745;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-left: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.ticket-button:hover {
+    background-color: #218838;
+}
+
+/* --- Estilos para la Pantalla de Boleto --- */
+.ticket-screen {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ticket-screen.active {
+    display: flex;
+}
+
+.ticket-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.ticket-screen h3 {
+    color: #4CAF50;
+    margin: 0;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.return-button {
+    background-color: #0000CD; /* Fondo azul intenso */
+    color: #FFFF00; /* Letras amarillas intensas */
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.return-button:hover {
+    background-color: #0000AA;
+}
+
+.selected-matches-list {
+    width: 100%;
+    margin-bottom: 0px; /* Eliminar margen inferior para compactar */
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    padding: 0px; /* Eliminar padding para compactar */
+    border-radius: 5px;
+}
+
+.selected-matches-list p {
+    color: #666;
+    text-align: center;
+    margin: 5px 0; /* PequeÃ±o margen para "No hay partidos seleccionados" */
+}
+
+.selected-match-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0; /* Reducir padding para compactar */
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95em;
+    color: #333;
+    margin: 0; /* Asegurar que no hay margen entre items */
+}
+
+.selected-match-item:last-child {
+    border-bottom: none;
+}
+
+.selected-count {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.calculator-section {
+    width: 100%;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.calculator-section div {
+    margin-bottom: 10px;
+}
+
+.calculator-section label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.calculator-section input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 120px;
+    text-align: right;
+    font-size: 1.1em;
+}
+
+.calculator-section input[type="text"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.calculator-section p {
+    margin: 5px 0;
+}
+
+.calculator-section span {
+    font-weight: bold;
+    color: #007bff;
+    font-size: 1.1em;
+}
+
+.button-group {
+    text-align: center;
+    margin-top: 20px;
+    gap: 20px; /* Espacio entre los botones Apostar y Nueva Apuesta */
+    display: flex; /* Para que el gap funcione */
+    justify-content: center; /* Centrar los botones */
+}
+
+.button-group button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    /* margin: 0 10px; se reemplaza por gap en el padre */
+    transition: background-color 0.3s ease;
+}
+
+.button-group button:hover {
+    background-color: #0056b3;
+}
+
+/* Mensajes de estado de la apuesta */
+#bet-overall-status {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#winner-message {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Clases para los estados individuales de cada partido en el boleto */
+.match-status-display {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+    min-width: 60px;
+    text-align: center;
+    white-space: nowrap;
+    visibility: hidden; /* Se hace visible con JS */
+}
+
+/* Colores para estado GANADO */
+.status-ganado {
+    background-color: #d0e8f2; /* Un azul muy claro de fondo */
+    color: #0000CD; /* Azul intenso para el texto */
+}
+
+/* Colores para estado PERDIDO / EMPATE */
+.status-perdido, .status-empate {
+    background-color: #fce7e7; /* Un rojo muy claro de fondo */
+    color: #DC3545; /* Rojo intenso para el texto */
+}
+
+/* AnimaciÃ³n para el mensaje de "Â¡Ganaste!" */
+@keyframes blink-animation {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.blink-animation {
+    animation: blink-animation 1.5s infinite alternate;
+}
+
+/* NUEVOS ESTILOS PARA LA PANTALLA DE COMBINACIONES */
+.combination-screen {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    text-align: center;
+    display: none; /* Asegura que estÃ© oculta al inicio */
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+.combination-title {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.combination-input-section {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.combination-input-section label {
+    font-weight: bold;
+    color: #555;
+}
+
+.combination-input-section input[type="number"] {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 120px;
+    text-align: center;
+}
+
+.combination-input-section button {
+    padding: 8px 15px;
+    background-color: #28a745; /* Color de botÃ³n primario */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.combination-input-section button:hover {
+    background-color: #218838;
+}
+
+.generated-combination-display {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.generated-combination-display h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.generated-combination-display #generatedListStatus {
+    color: #777;
+    font-style: italic;
+}
+
+/* Ajustes para la tabla generada dinÃ¡micamente */
+#generatedListTableWrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #fff;
+    color: #333; /* Color de texto para la tabla de combinaciones */
+}
+
+#generatedListTableWrapper th,
+#generatedListTableWrapper td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+#generatedListTableWrapper th {
+    background-color: #f2f2f2;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Estilos para los botones de acciÃ³n */
+.combination-actions {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.combination-actions button {
+    padding: 10px 20px;
+    background-color: #007bff; /* Color de botÃ³n secundario */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.combination-actions button:hover {
+    background-color: #0056b3;
+}
+
+/* Ajuste para el botÃ³n de retornar en la pantalla de combinaciÃ³n */
+.combination-actions button.return-button {
+    background-color: #6c757d;
+}
+
+.combination-actions button.return-button:hover {
+    background-color: #5a6268;
+}
+
+/* Media Queries para Responsive Design */
+@media (max-width: 768px) {
+    .match-block,
+    .ticket-screen,
+    .combination-screen { /* AÃ±adir la nueva pantalla aquÃ­ */
+        padding: 8px; /* Reducido de 10px a 8px */
+        width: 98%;
+        max-width: none;
+    }
+
+    .match-block table,
+    #generatedListTableWrapper table { /* Incluir la tabla de combinaciones */
+        font-size: 0.9em; /* Ligeramente mÃ¡s pequeÃ±o para tablas en mÃ³vil */
+    }
+
+    .match-block th, .match-block td,
+    #generatedListTableWrapper th, #generatedListTableWrapper td { /* Incluir la tabla de combinaciones */
+        padding: 6px 4px; /* Ajustado de 8px 5px a 6px 4px */
+        height: auto;
+    }
+
+    .block-navigation button,
+    .button-group button,
+    .ticket-button,
+    .combination-input-section button, /* BotÃ³n de generar lista */
+    .combination-actions button { /* Botones de la pantalla de combinaciones */
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .block-navigation button {
+        margin: 0 5px;
+    }
+
+    .ticket-button {
+        margin-left: 10px;
+    }
+
+    .selected-match-item {
+        font-size: 0.9em;
+        padding: 2px 0;
+    }
+
+    .calculator-section input[type="text"]{
+        font-size: 1em;
+    }
+
+    .calculator-section span {
+        font-size: 1em;
+    }
+
+    .stats-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 5px;
+    }
+
+    .stat-item {
+        margin: 3px 0;
+    }
+
+    .ticket-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ticket-header h3 {
+        margin-bottom: 0;
+    }
+
+    .combination-input-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .combination-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* --- ESTILOS AÑADIDOS PARA ASIGNAR NOMBRE --- */
+
+#name-input-section {
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.name-action-button {
+    /* Estilo para el botÃ³n inicial y el de confirmaciÃ³n */
+    background-color: #0000CD; /* Azul intenso */
+    color: #FFFF00; /* Amarillo intenso */
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px; 
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.name-action-button:hover {
+    background-color: #0000AA;
+}
+
+#name-btn {
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+#confirm-name-btn {
+    width: auto;
+    margin-left: 5px;
+}
+
+#name-field-container {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+#list-name-input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    color: #333; 
+    max-width: 70%;
+}
+
+/* Estilo para el botÃ³n final Generar Lista (id="bet-button") */
+#bet-button {
+    background-color: #007bff; 
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    width: 100%; 
+    margin-top: 10px;
+}
+
+#bet-button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+#bet-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}

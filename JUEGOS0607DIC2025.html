@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parley Inteligente - Ligas de Fútbol</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header-container">
+        <button class="main-title-button">PARLEY INTELIGENTE</button>
+    </div>
+
+    <div class="stats-container">
+        <h2 class="general-stats-title">Estadisticas del (06/12/25) a (07/12/2025)</h2>
+        <div class="stats-flex-container">
+            <div class="stat-item">
+                <h3>Jugados</h3>
+                <span id="total-matches-played" class="numerical-value">0 (0.0%)</span>
+            </div>
+            <div class="stat-item">
+                <h3>Ganados</h3>
+                <span id="total-matches-won" class="numerical-value">0 (0.0%)</span>
+            </div>
+            <div class="stat-item">
+                <h3>Perdidos</h3>
+                <span id="total-matches-lost" class="numerical-value">0 (0.0%)</span>
+            </div>
+            <div class="stat-item">
+                <h3>Empatados</h3>
+                <span id="total-matches-drawn" class="numerical-value">0 (0.0%)</span>
+            </div>
+        </div>
+    </div>
+    
+    <button id="winningListsBtn" class="winning-lists-button">Listas Ganadoras</button>
+
+    <div class="content-area">
+        <div id="blocksContainer" class="blocks-wrapper">
+            <div id="blockB1" class="match-block active-block" data-tb="B1">
+                <h3>Bloque B1 <span class="block-date-range">(Cuotas 1.10 a 1.31)</span></h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PARTIDO</th>
+                                <th>P1</th>
+                                <th>P2</th>
+                                <th>P</th>
+                                <th>PAIS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="blockB2" class="match-block" data-tb="B2">
+                <h3>Bloque B2 <span class="block-date-range">(Cuotas 1.32 a 1.59)</span></h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PARTIDO</th>
+                                <th>P1</th>
+                                <th>P2</th>
+                                <th>P</th>
+                                <th>PAIS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="blockB3" class="match-block" data-tb="B3">
+                <h3>Bloque B3 <span class="block-date-range">(Cuotas 1.61 a 1.91)</span></h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PARTIDO</th>
+                                <th>P1</th>
+                                <th>P2</th>
+                                <th>P</th>
+                                <th>PAIS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="blockB4" class="match-block" data-tb="B4">
+                <h3>Bloque B4 <span class="block-date-range">(Cuotas 1.91 a 2.25)</span></h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PARTIDO</th>
+                                <th>P1</th>
+                                <th>P2</th>
+                                <th>P</th>
+                                <th>PAIS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="block-navigation">
+                <button id="prevBlockBtn">Anterior</button>
+                <span id="blockCounter" class="block-counter">1/4</span>
+                <button id="nextBlockBtn">Siguiente</button>
+                <button id="ticketBtn" class="ticket-button">Tiquete</button>
+            </div>
+        </div>
+
+        <div id="ticketScreen" class="ticket-screen">
+            <div class="ticket-header">
+                <button id="returnFromTicketBtn" class="return-button">Volver</button>
+                <h3>Lista Seleccionada (<span id="selected-count">0</span> partidos)</h3>
+            </div>
+            
+            <div id="name-input-section">
+                <button id="name-btn" class="name-action-button">Asignar Nombre a la Lista</button>
+                
+                <div id="name-field-container" class="hidden">
+                    <input type="text" id="list-name-input" placeholder="Ej: Mi Lista VIP 06Dic" maxlength="50">
+                    <button id="confirm-name-btn">Confirmar</button>
+                </div>
+                
+                <span id="list-name-display" style="display: block; margin-top: 10px; font-weight: bold; color: #0000CD;">Sin nombre</span>
+            </div>
+            <div id="selectedMatchesList" class="selected-matches-list">
+                <p>No hay partidos seleccionados aún.</p>
+            </div>
+
+            <div class="calculator-section">
+                <div><label>Cuota Total:</label> <span id="total-odds-display">1.00</span></div>
+                <div><label>Apuesta:</label> <input type="text" id="stake-input" value="1.000"></div>
+                <p><label>Ganancia Estimada:</label> <span id="estimated-payout-display">$ 1.000,00</span></p>
+            </div>
+
+            <div class="button-group">
+                <button id="bet-button" disabled>Generar Lista</button> 
+                <button id="new-bet-button">Nueva Lista</button>
+            </div>
+
+            <div id="bet-overall-status" style="display: none;"></div>
+            <div id="winner-message" style="display: none;"></div>
+            
+            <div id="aciertos-display" class="hidden"><p>Aciertos: <span id="aciertos-count">0</span></p></div>
+            <div id="no-aciertos-display" class="hidden"><p>No Aciertos: <span id="no-aciertos-count">0</span></p></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
